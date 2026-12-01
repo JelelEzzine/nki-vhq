@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khaldunian Civilization Health (KCH) Index — Theory, Specification and Validation | NKI</title>
+<meta name="description" content="A post-GDP measure of civilizational health for 139 economies, 2011–2024: three pillars, twelve sensors, a 1–100 Khaldun scale and an open reproducibility deposit. NKI Working Paper WP-2026-04.">
+<meta name="author" content="Jelel Ezzine">
+<link rel="canonical" href="{{BASE}}kch/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Neo-Khaldunian Institute">
+<meta property="og:title" content="The Khaldunian Civilization Health (KCH) Index: theory, specification and validation">
+<meta property="og:description" content="Three pillars from Ibn Khaldun's science of civilization, twelve sensors, fixed goalposts, a geometric mean, no GDP. 139 economies, 2011–2024. Working Paper WP-2026-04, data and code open.">
+<meta property="og:url" content="{{BASE}}kch/">
+<meta property="og:image" content="{{BASE}}kch/og-kch.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Architecture of the KCH Index: twelve sensors in Cohesion, Resilience and Felicity, combined as KCH = (C × R × F)^1/3 in Khalduns">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{BASE}}kch/og-kch.jpg">
+<meta name="citation_title" content="The Khaldunian Civilization Health (KCH) Index: Theory, Specification and Validation of a Post-GDP Measure of Civilizational Health">
+<meta name="citation_author" content="Ezzine, Jelel">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_technical_report_institution" content="Neo-Khaldunian Institute">
+<meta name="citation_technical_report_number" content="WP-2026-04">
+<meta name="citation_doi" content="{{DOI}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{{JSONLD}}</script>
+<style>
+:root{--bg:#fbf7ec;--surface:#fffdf8;--surface2:#f6efdc;--ink:#1b2340;--soft:#454b60;--mute:#7b7d89;--line:#e6dcc3;--gold:#c99a2e;--goldt:#8a6414;--c:#4a3aa7;--r:#1d7f2e;--f:#b0476f;--bad:#a8432c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Spectral",Georgia,serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+{{SBCSS}}
+{{COSMOSCSS}}
+main{position:relative;z-index:1}
+.col{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--goldt)}a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+h2{font-size:clamp(1.55rem,2.6vw,2rem);margin-bottom:10px}
+h3{font-size:1.25rem;margin-bottom:6px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--goldt);margin:0 0 8px;display:block}
+.mono{font-family:"IBM Plex Mono",monospace}
+section{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:24px}
+p{margin:0 0 12px}
+.lede{font-size:1.12rem;color:var(--soft);max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start;padding-top:22px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;color:var(--soft);margin:8px 0 12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.badge{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--gold);background:#fbf3df;color:#6b4c0c;border-radius:99px;padding:3px 10px}
+.role{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:.98rem;margin:12px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:10px 14px;border-radius:3px;border:1px solid var(--gold);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--gold);color:#1b2340;border-color:var(--gold)}
+.btn:hover{background:#f3e3b8;color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+figure{margin:0}
+figcaption,.cap{font-size:.82rem;color:var(--mute);line-height:1.45;margin-top:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.pill{border-top:4px solid var(--c)}.pill.r{border-top-color:var(--r)}.pill.f{border-top-color:var(--f)}
+.pill .ar{font-style:italic;color:var(--mute);font-size:.95rem}
+.pill p{font-size:.95rem;margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-family:"Spectral",serif}
+caption{text-align:left;font-size:.82rem;color:var(--mute);padding-bottom:6px;caption-side:top}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:5px 7px;font-size:.8rem;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:5px 7px;vertical-align:top}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.8rem;white-space:nowrap}
+tr.full td{color:var(--mute);font-style:italic}
+.tbl{overflow-x:auto}
+.formula{font-family:"IBM Plex Mono",monospace;font-size:.88rem;background:var(--surface2);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.glance div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:7px 10px}
+.glance b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.6rem;line-height:1}
+.glance span{font-size:.78rem;color:var(--soft);line-height:1.3;display:block}
+.vstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.vstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vstrip{grid-template-columns:1fr}}
+.vc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column}
+.vc .v{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.3rem;line-height:1}
+.vc .k{font-weight:600;margin:4px 0}
+.vc p{font-size:.88rem;color:var(--soft);margin:0 0 8px;flex:1}
+.vc .lk{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em}
+.bars{display:grid;gap:4px;margin:4px 0 8px}
+.bar{display:grid;grid-template-columns:42px 1fr 34px;gap:6px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:.72rem}
+.bar i{display:block;height:9px;border-radius:3px;background:#d8cba6}
+.bar.k i{background:var(--gold)}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.type{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.type b{font-family:"Cormorant Garamond",serif;font-size:1.25rem}
+.type .n{float:right;font-family:"IBM Plex Mono",monospace;font-size:1.2rem}
+.type span{display:block;font-size:.82rem;color:var(--mute)}
+.blind{background:#fff6f1;border:1px solid #e9c3b3;border-left:5px solid var(--bad);border-radius:8px;padding:14px 16px}
+.blind h2{color:var(--bad)}
+.blind ul{margin:6px 0 0;padding-left:18px}.blind li{margin-bottom:6px}
+.cite{position:relative}
+.tabs{display:flex;gap:4px;margin-bottom:6px}
+.tabs button{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 10px;border-radius:4px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold)}
+pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0}
+.copy{margin-top:6px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--gold);background:var(--surface);padding:6px 10px;border-radius:4px;cursor:pointer}
+.dl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.dl li{font-size:.92rem}.dl code{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--mute)}
+ol.fals{padding-left:20px;margin:0}ol.fals li{margin-bottom:5px;font-size:.95rem}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:28px;padding:16px 0 26px;font-size:.85rem;color:var(--mute)}
+.arch svg{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+{{SITEBAR}}
+<main id="main">
+<div class="col">
+
+<div class="hero">
+ <div>
+  <span class="eyebrow">Neo-Khaldunian Institute · Working Paper WP-2026-04</span>
+  <h1>The Khaldunian Civilization Health (KCH) Index</h1>
+  <p class="sub">Theory, specification and validation of a post-GDP measure of civilizational health</p>
+  <div class="badges"><span class="badge">Global edition v1 · 139 economies · 2011–2024</span><span class="badge">KCH scale 2026 · frozen 4 Oct 2026 · amendment A1</span><span class="badge">CC BY-NC-SA 4.0</span></div>
+  <p class="role"><b>This page is the argument and the specification.</b> The evidence — maps, country profiles, convergence tables, typology, crises and custom groups — is in the <a href="../observatory/">KCH World Observatory</a>; the reading for all of humanity is <a href="world/">World KCH 2025</a>. Every number here comes from WP-2026-04 and can be recomputed from the <a href="#data">open deposit</a>.</p>
+  <div class="btns">
+   <a class="btn primary" href="https://doi.org/{{DOI}}">Read the paper (DOI) ↗</a>
+   <a class="btn" href="../observatory/">The evidence: Observatory →</a>
+   <a class="btn" href="world/">World KCH 2025 →</a>
+   <a class="btn" href="#cite">Cite</a>
+  </div>
+ </div>
+ <figure class="card arch" id="architecture">
+  {{ARCHSVG}}
+  <figcaption>Architecture of the global edition v1 (WP-2026-04, Figure 1). Dashed: sensors of the full architecture only, reported where surveyed and never mixed into the headline.</figcaption>
+  <div class="glance">
+   <div><b>139</b><span>economies, 96% of humanity</span></div>
+   <div><b>2011–2024</b><span>annual, on fixed goalposts</span></div>
+   <div><b>12</b><span>core sensors in 3 pillars; no GDP</span></div>
+   <div><b>22,078</b><span>values; 75% directly observed</span></div>
+   <div><b>50.2</b><span>Khalduns, population-weighted world, 2024 (median 51.1)</span></div>
+   <div><b>100 / 139</b><span>economies whose weakest pillar is Resilience</span></div>
+  </div>
+ </figure>
+</div>
+
+<section id="construct">
+ <span class="eyebrow">1 · The construct</span>
+ <h2>Health, not progress: a condition that admits decline and collapse</h2>
+ <div class="grid2">
+  <div>
+   <p class="lede">The KCH defines civilizational health as the condition of a society's capacity <b>(i) to act together, (ii) to reproduce its material and institutional base justly under disturbance, and (iii) to sustain lived flourishing</b> (§2.2). It asks the question Ibn Khaldun placed at the center of history: does a society still hold together, can it sustain itself, and is the order that governs it just?</p>
+   <p>Gross Domestic Product and the levers of growth theory (capital, research and development, patents, innovation, industry, exports) are excluded by design. Income enters only afterwards, as the yardstick for the Khaldun Residual.</p>
+  </div>
+  <div class="card">
+   <h3>What the index does and does not claim</h3>
+   <p style="font-size:.95rem"><b>The index operationalizes a construct derived from the theory; it does not test the theory</b> (§2.3). It measures conditions the Muqaddimah holds to be load-bearing; it does not validate Ibn Khaldun's causal chain or his cycle. Its typology is a heuristic classification named after the Muqaddimah, not a law. Its pillars are formative: the sensors constitute them rather than reflect a latent variable.</p>
+   <p style="font-size:.95rem;margin:0">Two departures are explicit. The unit is the society bounded by a state, so the group feeling it reads is national, not civilizational. And where the Muqaddimah holds senility irreversible, the typology names a condition of renewal (<i>tajdīd</i>): a Neo-Khaldunian reading, flagged as such.</p>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:14px">
+  <div class="card pill"><h3>Cohesion</h3><div class="ar">ʿaṣabiyyah wa baṣīra</div><p><b>To act together.</b> Group feeling, internal peace, a livelihood earned by labor, a distribution that does not dissolve solidarity.</p></div>
+  <div class="card pill r"><h3>Resilience</h3><div class="ar">ʿadl wa manāʿa</div><p><b>To reproduce the base justly under disturbance.</b> Justice of authority, command over the means of subsistence, the environment of ʿumrān.</p></div>
+  <div class="card pill f"><h3>Felicity</h3><div class="ar">ʿumrān wa saʿāda</div><p><b>To sustain lived flourishing.</b> Health, crafts and sciences, the good life as lived.</p></div>
+ </div>
+</section>
+
+<section id="specification">
+ <span class="eyebrow">2 · Specification card</span>
+ <h2>Twelve core sensors, fixed goalposts, a geometric mean</h2>
+ <div class="grid2">
+  <div>
+   <p><b>Normalization.</b> Each raw value is scored between two frozen goalposts: <span class="formula">s = 1 + 99 · min(1, max(0, (x − w) / (b − w)))</span> where <i>w</i> is the worst and <i>b</i> the best goalpost. 100 is the best performance observed worldwide, not an ideal. The goalposts are the 1st and 99th percentiles of all admissible country-years 2005–2024, rounded outward, <b>frozen on 4 October 2026 as the KCH scale 2026</b>: adding countries or years changes no existing score.</p>
+   <p><b>Aggregation.</b> Arithmetic mean of sensors within a pillar, geometric mean across pillars: <span class="formula">KCH = (C · R · F)<sup>1/3</sup></span> in <b>Khalduns</b>, 1–100. Strength in one pillar cannot fully offset weakness in another. The marginal return to a pillar, ∂KCH/∂P = KCH / 3P, is largest for the weakest pillar (the <b>minimum-first rule</b>); the imbalance penalty, (C + R + F)/3 − KCH, averages <b>1.7 Khalduns</b> in 2024.</p>
+  </div>
+  <div>
+   <p><b>Temporal discipline.</b> A value is admissible only if its age, the distance to the nearest actual observation, is within the ceiling of its class: 3 years for fast sensors, 5 intermediate, 10 slow. An economy is admitted if it has at least three admissible core sensors in each pillar in every year 2011–2024, and it is read on that fixed set, so trends cannot be manufactured by sensors entering and leaving: 75 economies on all twelve, 44 on eleven, 13 on ten, 7 on nine.</p>
+   <p><b>Provenance.</b> Every value is tagged observed, calibrated from a second source, interpolated or carried, with its age. No value is imputed from regional averages, income or other sensors. Of the 22,078 headline values, 75% are observed; in 2024, 53%.</p>
+  </div>
+ </div>
+ <div class="tbl" style="margin-top:8px">
+ <table>
+  <caption>Sensors and goalposts of the global edition v1 (WP-2026-04, Tables 2 and 3; KCH scale 2026, frozen 4 October 2026). Italic rows: full architecture only.</caption>
+  <thead><tr><th scope="col">Pillar</th><th scope="col">Sensor</th><th scope="col">Source</th><th scope="col">Better</th><th scope="col">Class (ceiling)</th><th scope="col" class="n">Worst → best</th></tr></thead>
+  <tbody>
+{{SENSORROWS}}
+  </tbody>
+ </table>
+ </div>
+ <p class="cap">Homicide is scored on the natural logarithm of the rate (floor 0.1 per 100,000). Dependency ratios are capped at ±100%, so a net exporter scores at most 100. Renewables are measured in electricity generation since amendment A1, which removed a traditional-biomass artifact: firewood use had made poverty look like resilience. Nearly all sensors were designed in Western institutions; the index uses them as provisional sensors within a different architecture and discloses their origin (principle P8).</p>
+</section>
+
+<section id="validation">
+ <span class="eyebrow">3 · Validation at a glance</span>
+ <h2>Four tests the index has passed, and how far</h2>
+ <div class="vstrip">
+  <div class="vc">
+   <div class="v">0.81</div><div class="k">Distance from income</div>
+   <div class="bars" role="img" aria-label="Correlation with log GDP per person: KCH 0.81, reversed Fragile States Index 0.85, Social Progress Index 0.94, Human Development Index 0.97">
+    <div class="bar k"><span>KCH</span><i style="width:81%"></i><span>0.81</span></div>
+    <div class="bar"><span>FSI</span><i style="width:85%"></i><span>0.85</span></div>
+    <div class="bar"><span>SPI</span><i style="width:94%"></i><span>0.94</span></div>
+    <div class="bar"><span>HDI</span><i style="width:97%"></i><span>0.97</span></div>
+   </div>
+   <p>Correlation with log GDP per person. The difference from the SPI is significant (bootstrap 0.13, 95% interval 0.09–0.17); from the reversed FSI it is small. Felicity carries the income link (0.90); Cohesion and Resilience do not (0.47 each).</p>
+   <span class="lk">WP §6.2, §7 · <a href="../observatory/#wealth">Observatory: wealth and health →</a></span>
+  </div>
+  <div class="vc">
+   <div class="v">7 / 11</div><div class="k">Documented crises</div>
+   <p>In 7 of 11 national crises of 2011–2024 in the edition, the KCH change around the event falls in the world's bottom quartile; in 9 it falls below the world median. The misses are named and explained (Sri Lanka, Afghanistan, Haiti, Niger). Illustrative, not pre-registered.</p>
+   <span class="lk">WP §6.3 · <a href="../observatory/#crises">Observatory: the eleven crises →</a></span>
+  </div>
+  <div class="vc">
+   <div class="v">0.98</div><div class="k">Robust ordering</div>
+   <p>Median rank correlation with the headline across 2,000 alternative constructions (weights, goalposts, aggregation). Exact ranks move within a band of about 22 places, so ranks are read as bands; for the 124 economies that moved more than half a Khaldun since 2011, the sign of change holds in 94% of constructions.</p>
+   <span class="lk">WP §6.4 · <a href="../observatory/#profile/TUN">Observatory: a profile with its rank band →</a></span>
+  </div>
+  <div class="vc">
+   <div class="v">−0.01</div><div class="k">A measured series</div>
+   <p>Median lag-one autocorrelation of annual changes, not the −0.5 that marks noise added around a trend; no year is synchronized. The concept edition of 2025 failed this test; the measured editions pass it. First principal component: 44% of variance, with food and energy autonomy standing apart.</p>
+   <span class="lk">WP §6.1, §6.5 · <a href="../observatory/#improve">Observatory: movement →</a></span>
+  </div>
+ </div>
+</section>
+
+<section id="residual">
+ <span class="eyebrow">4 · What the index adds after income</span>
+ <h2>The Khaldun Residual and the Khaldun typology</h2>
+ <div class="grid2">
+  <div>
+   <p>The KCH is regressed on log₁₀ GDP per person (PPP, constant 2021 $) across admitted economies. In 2024: <span class="formula">KCH = −37.8 + 21.5 · log₁₀(GDP per person)</span> correlation 0.81, about <b>6.5 Khalduns per doubling of income</b>, residual standard deviation 8.0. The residual, the <b>Khaldun Residual</b>, marks societies that turn income into civilizational health better (positive) or worse (negative) than income predicts. Part of its association with the pillars is arithmetic; it is a hypothesis-generating quantity (§4.7, §9).</p>
+   <p>Rich is not healthy. Norway (+14.1), Australia (+15.6) and Estonia (+15.6) sit far above the line; South Africa (−22.9), Botswana (−21.1) and Eswatini (−19.4) far below it. Tunisia, the homeland of Ibn Khaldun and of the index, reads 38.5 Khalduns, 118th of 139 (90% band 103rd–129th), down 3.1 since 2011 and <b>11.9 Khalduns below the level its income predicts</b>.</p>
+   <div class="btns"><a class="btn" href="../observatory/#wealth">The income line, year by year →</a><a class="btn" href="../observatory/#profile/TUN">Tunisia's profile →</a></div>
+  </div>
+  <div>
+   <p>Crossing the residual (band ±3.5 Khalduns, "on the line") with the sign of change since 2011 gives four conditions named after the Muqaddimah. In 2024:</p>
+   <div class="types">
+    <div class="type"><span class="n">39</span><b>Ascent</b><span>ṭawr al-ẓafar · above the line, rising</span></div>
+    <div class="type"><span class="n">10</span><b>Maturity</b><span>ḥaḍāra · above the line, falling</span></div>
+    <div class="type"><span class="n">29</span><b>Renewal</b><span>tajdīd · below the line, rising</span></div>
+    <div class="type"><span class="n">18</span><b>Senescence</b><span>haram · below the line, falling</span></div>
+   </div>
+   <p class="cap">41 economies on the line; two lack income data. A heuristic classification, not a law. Resilience is the weakest pillar in 100 of 139 economies, a finding that survives every construction tested: the ecological and strategic base, not the social bond, is the planet's common deficit.</p>
+   <div class="btns"><a class="btn" href="../observatory/#typology">Every economy by condition →</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="cannot-see">
+ <div class="blind">
+  <span class="eyebrow" style="color:var(--bad)">5 · Limits</span>
+  <h2>What the index cannot see</h2>
+  <ul>
+   <li><b>Societies whose statistics collapsed with them.</b> 76 economies of the census of 215 are outside the edition: 315 million people, 4% of humanity. The largest are Sudan, Angola, Venezuela, Korea (Dem. People's Rep.), Syria, Somalia, Cambodia and Bolivia. An admission rule built on data quality excludes the cases a health index most needs to see. <a href="world/">World KCH 2025</a> brings them back by imputation (without income); the <a href="../observatory/#coverage">Observatory</a> lists them.</li>
+   <li><b>War is not sensed directly.</b> No sensor reads conflict deaths, displacement or intervention: Ukraine (+19.5), Russia (+12.3) and Myanmar (+11.3) score higher than their fragility predicts. KCH 3.0 needs a fast collapse sensor.</li>
+   <li><b>The latest year is partly projected.</b> Only 53% of 2024 values are observed; a floor at 1 cannot register further collapse; interpolated sensors drift smoothly through crises.</li>
+   <li><b>Perceptions and origins.</b> Political stability and integrity aggregate expert and business perceptions compiled largely by Western institutions; without the three perception-based sensors the correlation with income falls to 0.68. Measured unemployment flatters economies where informal work leaves no one formally unemployed.</li>
+   <li><b>National, not civilizational, cohesion</b>; associational evidence only; and self-evaluation: an independent statistical audit is planned once the specification has been stable for one release cycle.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="editions">
+ <span class="eyebrow">6 · Editions and versions</span>
+ <h2>One maintained instrument, three editions</h2>
+ <div class="tbl">
+ <table>
+  <caption>Editions of the KCH Index (WP-2026-04, Table 4). Numbers from different editions are not directly comparable.</caption>
+  <thead><tr><th scope="col">Edition</th><th scope="col">Scope</th><th scope="col">Scale</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+   <tr><td>Concept edition (2025)</td><td>G7, BRICS; 15 indicators</td><td>Panel min–max</td><td>Concept exploration. Its annual dynamics, including the BRICS–G7 crossover first projected to 2037, were found by a forensic audit (September 2026) to be generated rather than measured and are <b>withdrawn as evidence</b>; its architecture stands.</td></tr>
+   <tr><td>KCH 2.1, Original Indicator, release v1.0.1 (Sept. 2026)</td><td>13 countries (G7, BRICS, Tunisia), 2005–2024; 15 indicators</td><td>13-country panel min–max, 1–100</td><td>Frozen; reproducible byte for byte; used by the 2025 proto-report and Tunisia report v1–v2. Bridged to the global edition by restatement (correlation 0.97 on the thirteen countries).</td></tr>
+   <tr><td><b>Global edition v1 (Oct. 2026)</b></td><td>139 economies, 2011–2024; 12 core + 2 full-architecture sensors</td><td>KCH scale 2026 (fixed goalposts), amendment A1</td><td><b>Current.</b> WP-2026-04; reports v3.0–v3.1; this site.</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <p class="cap">Convergence on the current edition: if the 2015–2024 pace holds, China meets the United States around 2031 (95% prediction interval 2029–2036) and the BRICS meet the G7 around 2063 (2056–2074). Meeting years are conditional scenarios, not forecasts (§4.7). <a href="../observatory/#converge">Observatory: convergence →</a></p>
+</section>
+
+<section id="falsifiable">
+ <span class="eyebrow">7 · How the index could be wrong</span>
+ <h2>Falsifiable implications, proposed for pre-registration</h2>
+ <ol class="fals">
+  <li><b>Crisis sensitivity.</b> For crisis onsets defined independently of the KCH, the KCH change falls below the world median in a clear majority of cases, and in the bottom quartile well above the 25% expected by chance.</li>
+  <li><b>Residual informativeness.</b> The Khaldun Residual predicts adverse political-stability shocks over the next five years better than log income alone, out of sample.</li>
+  <li><b>Structural deficit.</b> Resilience remains the weakest pillar for a majority of economies in successive editions.</li>
+  <li><b>Distance from income.</b> In every edition the KCH stays less bound to log income than the SPI and the HDI on the same sample.</li>
+  <li><b>Measured dynamics.</b> Annual changes show no synchronized shock pattern and no lag-one autocorrelation near −0.5.</li>
+ </ol>
+</section>
+
+<section id="data">
+ <span class="eyebrow">8 · Data, code and reproducibility</span>
+ <h2>Everything needed to recompute every published score</h2>
+ <div class="grid2">
+  <ul class="dl">
+   <li><a href="data/data/kch_global_edition_v1_2011_2024.csv">KCH and pillar scores, 139 economies, 2011–2024</a> <code>CSV · 0.4 MB</code></li>
+   <li><a href="data/data/kch_global_panel_long_v1.csv">Sensor-level panel: raw value, provenance, age, admissibility, score</a> <code>CSV · 4.4 MB</code></li>
+   <li><a href="data/data/world_data_global_v1.json">The Observatory's dataset</a> <code>JSON · 0.3 MB</code></li>
+   <li><a href="data/method/KCH_scale_2026.json">Frozen goalposts, KCH scale 2026 with amendment A1</a> <code>JSON</code> · <a href="data/method/KCH_scale_2026_proposal.md">goalpost rule</a></li>
+   <li>Panel construction scripts: <a href="data/scripts/g_raw_v2.py">g_raw_v2.py</a>, <a href="data/scripts/g_build.py">g_build.py</a>, <a href="data/scripts/build_world.py">build_world.py</a></li>
+   <li><a href="data/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="data/README.md">read me</a></li>
+  </ul>
+  <div class="card">
+   <p style="font-size:.95rem"><b>Reproducing a score</b> (Appendix C). Take the economy's fixed core set; score each raw value with the goalposts above (log of homicide; dependencies capped at ±100); average within each pillar; take the geometric mean. Tunisia 2024, eleven sensors (homicide not admissible): Cohesion 53.64, Resilience 23.83, Felicity 44.70; (53.64 × 23.83 × 44.70)<sup>1/3</sup> ≈ <b>38.5</b>, the published value. A clean build reproduces the 2024 scores to within 0.005 Khalduns.</p>
+   <p class="cap" style="margin:0">Files identical to deposit v3.0 (October 2026). License CC BY-NC-SA 4.0. Social Progress Index values used in comparisons are not redistributed.</p>
+  </div>
+ </div>
+</section>
+
+<section id="cite">
+ <span class="eyebrow">9 · How to cite</span>
+ <h2>Cite the specification</h2>
+ <div class="cite">
+  <div class="tabs" role="tablist" aria-label="Citation format">
+   <button role="tab" aria-selected="true" aria-controls="c-plain" id="t-plain">Plain text</button>
+   <button role="tab" aria-selected="false" aria-controls="c-bib" id="t-bib">BibTeX</button>
+   <button role="tab" aria-selected="false" aria-controls="c-ris" id="t-ris">RIS</button>
+  </div>
+  <pre id="c-plain" role="tabpanel" aria-labelledby="t-plain">{{CITE_PLAIN}}</pre>
+  <pre id="c-bib" role="tabpanel" aria-labelledby="t-bib" hidden>{{CITE_BIB}}</pre>
+  <pre id="c-ris" role="tabpanel" aria-labelledby="t-ris" hidden>{{CITE_RIS}}</pre>
+  <button class="copy" type="button" id="copyBtn">Copy citation</button> <span class="cap" id="copyMsg" aria-live="polite"></span>
+ </div>
+ <p class="cap" style="margin-top:10px">Companion paper: Ezzine, J. (2026). Civilizational Health and Social Progress: The KCH Index and the Social Progress Index Compared. NKI Working Paper WP-2026-03. <a href="https://doi.org/{{DOI3}}">doi:{{DOI3}}</a>. Author: Jelel Ezzine, <a href="{{ORCID}}">ORCID 0000-0002-0273-0811</a>.</p>
+</section>
+
+</div>
+</main>
+<footer><div class="col">Khaldunian Civilization Health (KCH) Index · Neo-Khaldunian Institute (NKI), Tunis, the city of Ibn Khaldun · Global edition v1, KCH scale 2026 (frozen), amendment A1 · CC BY-NC-SA 4.0 · <a href="../">Neo-Khaldunian Institute</a></div></footer>
+<script>
+{{COSMOSJS}}
+(function(){var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+function sel(b){tabs.forEach(function(t){var on=t===b;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach(function(b){b.addEventListener('click',function(){sel(b)});});
+document.getElementById('copyBtn').addEventListener('click',function(){var p=document.querySelector('.cite pre:not([hidden])'),m=document.getElementById('copyMsg');
+try{navigator.clipboard.writeText(p.textContent).then(function(){m.textContent='Copied.'},function(){m.textContent='Select the text and copy it.'});}catch(e){m.textContent='Select the text and copy it.';}});})();
+</script>
+</body>
+</html>
