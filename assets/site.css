@@ -30,7 +30,7 @@ html[data-theme="light"]{
 }
 
 /* ---------- shared chrome: reset whatever a page sets on bare elements ---------- */
-:is(.ps-head,.ps-foot),:is(.ps-head,.ps-foot) *{all:revert;box-sizing:border-box}
+:is(.ps-head,.ps-foot),:is(.ps-head,.ps-foot) :not(svg,svg *){all:revert;box-sizing:border-box}
 .ps-skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ps-ink);color:var(--ps-bg);padding:10px 14px;font:600 14px/1 var(--ps-f-sans);border-radius:var(--ps-r-s);text-decoration:none}
 .ps-skip:focus{left:8px}
 [dir=rtl] .ps-skip:focus{left:auto;right:8px}
