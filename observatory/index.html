@@ -235,7 +235,7 @@ textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);
 .sitem button{font-size:12px;padding:2px 8px;margin-left:8px}
 </style>
 
-<div class="nkibar"><a href="../">← Neo-Khaldunian Institute</a><a href="../#kch">World KCH 2025</a></div>
+<div class="nkibar"><a href="../">← Neo-Khaldunian Institute</a><a href="../kch/">World KCH 2025</a><a href="../en/kch-index/">About the KCH Index</a></div>
 <div class="wrap">
 <header class="hero" id="top">
  <div class="hero-txt">
@@ -250,6 +250,7 @@ textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);
    <div><dt><i style="background:var(--pf)"></i>Felicity <span>ʿumrān · saʿāda</span></dt><dd>Is life good? Years lived in health, satisfaction with life, and what people learn.</dd></div>
   </dl>
   <p class="cap">The pillars combine by a geometric mean: strength on one axis cannot buy off weakness on another. Unit: the Khaldun, 1–100.</p>
+  <p class="cap"><b>Which KCH is this?</b> This Observatory: 139 economies measured in full, 2011–2024, on draft global bounds. <a href="../kch/">World KCH 2025</a>: all 215 economies, 2009–2024, with gaps filled by imputation (49.9 Khalduns in 2024). Frozen KCH 2.1: 13 countries, 2005–2024, the release behind the published reports.</p>
   <div class="stats hs" id="stats"></div>
  </div>
  <div class="hero-cube">
@@ -301,7 +302,8 @@ textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);
 </section>
 <section id="converge">
  <div class="sh"><div class="eyebrow">3 · Convergence</div><h2>The South is closing the gap</h2>
- <p>Population-weighted KCH of the BRICS (Brazil, Russia, India, China, South Africa) against the Group of Seven (G7), and of China against the United States. Dashed lines carry forward the pace of the last ten years, 2015–2024, until the paths meet.</p></div>
+ <p>Population-weighted KCH of the BRICS (Brazil, Russia, India, China, South Africa) against the Group of Seven (G7), and of China against the United States. Dashed lines carry forward the pace of the last ten years, 2015–2024, until the paths meet.</p>
+ <p><b>Published estimate:</b> the BRICS and G7 averages meet at 51.2 Khalduns in <b>2037</b> (95% confidence interval 2035–2040), from the fit over 2005–2024 in the Cadmus paper (Fig. 3). The lines below are exploratory re-fits on the last ten years of each data release.</p></div>
  <div class="heads" id="vHead"></div>
  <div class="controls">
   <div class="ctl">Data<div class="seg" id="vBasis"><button type="button" data-b="frozen" aria-pressed="true">Frozen KCH 2.1, the reports (13 countries, 2005–2024)</button><button type="button" data-b="page" aria-pressed="false">This page's core (139 economies, 2011–2024)</button></div></div>
@@ -359,7 +361,7 @@ textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);
  </div>
  <h3 style="margin-top:14px">Sensors, 2024</h3>
  <div class="tbl"><table id="pTab"></table></div>
- <p class="cap">Score: position between the fixed global bounds (1 = worst, 100 = best). Age: years since the nearest actual observation (rule E5). Core: the 15 sensors used for every country; trust and spirituality are shown where admissible and enter only the full-architecture KCH.</p>
+ <p class="cap">Score: position between the fixed global bounds (1 = worst, 100 = best). Age: years since the nearest actual observation (rule E5). Core: the sensors that enter a country's headline KCH in every year, 9 to 12 of the 12 in the common core; trust and spirituality are shown where admissible and enter only the full-architecture KCH.</p>
 </section>
 <section id="compare">
  <div class="sh"><div class="eyebrow">7 · Two societies side by side</div><h2 id="xTitle">Compare two countries</h2></div>
@@ -462,7 +464,7 @@ function drawStats(){
  const ov=I2.filter(i=>rG.get(i)<=10&&rK.get(i)<=10).length,n20=I2.filter(i=>Math.abs(rG.get(i)-rK.get(i))>20).length;
  const cu=convAll("frozen").K.cu;
  d3.select("#stats").html([
- [ISOS.length,"economies, measured on the same 15 core sensors every year, 2011–2024"],
+ [ISOS.length,`economies, each scored every year 2011–2024 on its own fixed set of ${d3.min(ISOS,i=>Object.values(C[i].ss).filter(x=>x.core).length)} to ${d3.max(ISOS,i=>Object.values(C[i].ss).filter(x=>x.core).length)} core sensors`],
  [`${ov} of 10`,"of the ten richest economies (income per person) are also in the KCH top ten"],
  [`${n20} of ${I2.length}`,"economies rank more than 20 places apart on KCH and on income"],
  [Math.round(100-RC.r2*100)+"%","of the change in KCH since 2011 is not explained by income growth"],
@@ -853,7 +855,7 @@ function drawV(){
  const cellP=(p,south)=>p.ahead?`<td class="n">${f1(p.gap0)}</td><td class="n">${sg(-p.gap1)}</td><td class="n">–</td><td><b>${south} ahead since ${p.ahead}</b></td>`:`<td class="n">${f1(p.gap0)}</td><td class="n">${f1(p.gap1)}</td><td class="n">${p.b<0?f1(-p.b):"widening"}</td><td>${p.meet?`<b>≈ ${Math.round(p.meet)}</b> <span class="cap">(${p.lo}–${p.hi||"after 2300"})</span>`:"not closing"}</td>`;
  d3.select("#vTab").html(`<tr><th rowspan="2">Measure</th><th colspan="4" style="text-align:center">BRICS and G7</th><th colspan="4" style="text-align:center">China and the United States</th></tr><tr><th class="n">Gap ${s.yrs[0]}</th><th class="n">Gap 2024</th><th class="n">Closing a year</th><th>Meet</th><th class="n">Gap ${s.yrs[0]}</th><th class="n">Gap 2024</th><th class="n">Closing a year</th><th>Meet</th></tr>`+
   ["K","C","R","F"].map(k=>`<tr${k===v?' style="background:var(--surface-2)"':""}><td><b>${k==="K"?"KCH":PN[k]}</b></td>${cellP(A[k].bg,"BRICS")}${cellP(A[k].cu,"China")}</tr>`).join(""));
- d3.select("#vCap").html(`Gap: how far the G7 (or the United States) stands above the BRICS (or China), in Khalduns. A straight line through a bounded index is a scenario, not a forecast: it says when the paths meet if the last decade's pace holds. ${vBasis==="frozen"?"Frozen KCH 2.1: the 13-country release behind the reports, full sensor set; these are the proto-report's dates.":"This page: 15 core sensors on global bounds; the trend uses the same years, 2015–2024."} Both bases give the same picture: China and the United States in the 2030s, the BRICS and the G7 in the 2050s, Cohesion first and Resilience last. Since 2011, the closing survives removing the perception-based governance sensors.`);
+ d3.select("#vCap").html(`Gap: how far the G7 (or the United States) stands above the BRICS (or China), in Khalduns. A straight line through a bounded index is a scenario, not a forecast: it says when the paths meet if the last decade's pace holds. ${vBasis==="frozen"?"Frozen KCH 2.1: the 13-country release behind the reports, full sensor set.":"This page: the common core of 12 sensors (9 to 12 per economy) on global bounds; the trend uses the same years, 2015–2024."} The published estimate is the reference: the BRICS and G7 averages meet at 51.2 Khalduns in 2037 (95% confidence interval 2035–2040), from the Cadmus paper's fit over 2005–2024. These ten-year re-fits are exploratory while the global bounds are not yet frozen; on both bases China and the United States meet in the 2030s, Cohesion first and Resilience last. Since 2011, the closing survives removing the perception-based governance sensors.`);
 }
 d3.selectAll("#vBasis button").on("click",function(){vBasis=this.dataset.b;d3.selectAll("#vBasis button").attr("aria-pressed",function(){return String(this.dataset.b===vBasis)});drawV()});
 d3.select("#vP").on("change",drawV);
@@ -1002,12 +1004,12 @@ d3.select("#xSwap").on("click",()=>{const a=d3.select("#xA").property("value");d
 // ---------- method
 d3.select("#meth").html(`
 <p><b>Index.</b> Khaldunian Civilization Health (KCH) Index: three pillars, Cohesion, Resilience and Felicity, combined by a geometric mean. Each sensor is placed between fixed global bounds (the 1st and 99th percentiles of all country-years 2005–2024; homicide on a log scale; import dependency capped at ±100%) and scored 1–100. The bounds are a draft of the "KCH scale 2026" and will be rounded and frozen; until then all values are preliminary.</p>
-<p><b>Headline architecture.</b> A common core of 15 sensors (trust and spirituality excluded, because survey coverage reaches only about 90 economies). For trends, each economy keeps one fixed set of core sensors admissible in every year 2011–2024, at least three per pillar (${ISOS.length} economies). The full architecture, adding trust and spirituality where admissible, is shown in the profiles. Observation age follows rule E5 (fast sensors 3 years, intermediate 5, slow 10).</p>
+<p><b>Headline architecture.</b> The KCH architecture has 15 sensors, five per pillar. This page carries 14 of them; its common core of 12 leaves out trust and spirituality, because survey coverage reaches only about 90 economies. For trends, each economy keeps one fixed set of core sensors admissible in every year 2011–2024, at least three per pillar (${ISOS.length} economies). The full architecture, adding trust and spirituality where admissible, is shown in the profiles. Observation age follows rule E5 (fast sensors 3 years, intermediate 5, slow 10).</p>
 <p><b>Khaldun Residual.</b> Distance of a country's KCH from the year's cross-country line on log GDP per person (2024: slope ${f1(DATA.lines[2024][0])} per tenfold income, R² ${DATA.r2[2024].toFixed(2)}). This global residual differs from the 13-country residual in the reports, which uses a different line and field.</p>
 <p><b>Path residual.</b> KCH change since 2011 minus what the country's own income growth predicts, using the within-country slope (${f1(BW)} per tenfold income, country and year fixed effects). It removes the mechanical part of the level residual that fast growth would otherwise create.</p>
 <p><b>Groups.</b> Population-weighted means of measured members; coverage and spread are shown so that a group average is never read without its basis. BRICS members as of 2025 as listed.</p>
 <p><b>Limits.</b> Life satisfaction is observed from 2011; healthy life expectancy ends in 2021 and is carried; the environmental performance series has two time points (2014, 2024). Small residuals lie within measurement noise. Income: World Bank GDP per person, PPP, constant 2021 $.</p>
-<p>Companion pages: <a href="https://claude.ai/artifact/Q6pszvR2hFmZ2wbznsYAD6">KCH Index Observatory (13 countries, frozen KCH 2.1)</a> · <a href="https://claude.ai/artifact/XFz34yHyYtUd4m6ocY3rDk">Tunisia Policy Lab</a>. Neo-Khaldunian Institute · CC BY-NC-SA 4.0.</p>`);
+<p>Related: <a href="../kch/">World KCH 2025 dashboard</a> · <a href="../">Neo-Khaldunian Institute</a>. Core terms: <a href="../en/kch-index/">KCH Index</a> · <a href="../en/neo-khaldunian-philosophy/">Neo-Khaldunian Philosophy</a> · <a href="../en/asabiyyah/">ʿAṣabiyyah</a> · <a href="../fr/indice-kch/" hreflang="fr" lang="fr">Français</a> · <a href="../ar/kch-index/" hreflang="ar" lang="ar" dir="rtl">العربية</a>. Neo-Khaldunian Institute · CC BY-NC-SA 4.0.</p>`);
 
 function all(){drawCube();drawStats();drawM();drawA();drawV();drawCU();drawW();drawRank();drawS();drawP();drawX();drawG()}
 all(); if(!matchMedia("(prefers-reduced-motion: reduce)").matches)startSpin(); let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(all,200)});
