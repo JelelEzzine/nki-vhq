@@ -1,0 +1,41 @@
+/* Neo-Khaldunian Institute · core-term pages (EN, FR, AR) in the Phase space design.
+   Long essays: softer text than headings, 18px (Arabic 19px), wide line spacing, lines kept near 66 characters. */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--ps-bg);color:var(--ps-prose);font:400 18px/1.75 var(--ps-f-sans);overflow-x:clip}
+[dir=rtl] body{font-family:var(--ps-f-ar);font-size:19px;line-height:1.95}
+a{color:var(--ps-link);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--ps-link) 45%,transparent);text-underline-offset:3px}
+a:hover{color:var(--ps-link-h);text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid var(--ps-accent);outline-offset:3px;border-radius:2px}
+::selection{background:var(--ps-accent);color:var(--ps-btn-ink)}
+.wrap{max-width:var(--ps-max);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.pagehead{background:radial-gradient(900px 400px at 85% 30%,var(--ps-glow) 0,transparent 70%),var(--ps-bg);border-bottom:1px solid var(--ps-line);padding:6px 0 clamp(36px,5vw,56px)}
+[dir=rtl] .pagehead{background:radial-gradient(900px 400px at 15% 30%,var(--ps-glow) 0,transparent 70%),var(--ps-bg)}
+nav.crumb{font-size:14px;line-height:1.5;color:var(--ps-muted);padding:22px 0 0}
+nav.crumb a{color:var(--ps-ink2)}
+h1,h2,h3{font-family:var(--ps-f-sans);font-weight:500;letter-spacing:-.022em;line-height:1.1;color:var(--ps-ink);text-wrap:balance;margin:0}
+[dir=rtl] :is(h1,h2,h3){font-family:var(--ps-f-ar);letter-spacing:0;line-height:1.45;font-weight:600}
+.pagehead h1{font-size:clamp(36px,5.4vw,60px);margin:22px 0 14px;max-width:20ch}
+.pagehead .sub{font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--ps-ink2);margin:0;max-width:46ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,5vw,72px);padding:clamp(32px,5vw,56px) 0 80px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+article{max-width:66ch}
+article h2{font-size:clamp(24px,2.8vw,31px);margin:2.2em 0 .6em}
+article h2:first-child{margin-top:0}
+p{margin:0 0 1.1em}
+ul,ol{padding-inline-start:1.2em;margin:0 0 1.2em}li{margin:0 0 .6em}
+b,strong{color:var(--ps-ink);font-weight:600}
+.lede{font-size:1.1em;line-height:1.65;color:var(--ps-ink);padding-inline-start:18px;border-inline-start:3px solid var(--ps-accent);margin-bottom:1.6em}
+.verdict{font-size:clamp(21px,2.3vw,25px);line-height:1.45;color:var(--ps-ink);margin:2.2em 0 1.2em;padding:22px 0 0;border-top:1px solid var(--ps-line)}
+.cite{font-size:14.5px;line-height:1.6;color:var(--ps-muted)}
+aside{font-size:15.5px;line-height:1.6}
+aside .box{background:var(--ps-bg2);border:1px solid var(--ps-line);border-radius:var(--ps-r-m);padding:22px;margin-bottom:18px}
+aside h2{font-size:17px;letter-spacing:-.01em;margin:0 0 12px;color:var(--ps-ink)}
+dl{margin:0;font-size:15px}
+dt{color:var(--ps-muted);font-size:13.5px;margin-top:12px}dt:first-child{margin-top:0}
+dd{margin:2px 0 0;color:var(--ps-ink);font-weight:500}
+aside ul{padding-inline-start:1.1em;margin:0}aside li{margin:0 0 .55em}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--ps-r-s);background:var(--ps-btn-bg);color:var(--ps-btn-ink);text-decoration:none;font-weight:600;font-size:15px}
+.cta:hover{color:var(--ps-btn-ink);filter:brightness(1.08)}
+@media print{body{font-size:12pt;line-height:1.55}.pagehead{background:none}aside{display:none}.grid{display:block}a{color:#000}}
