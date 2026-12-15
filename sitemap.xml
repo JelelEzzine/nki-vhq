@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jelelezzine.github.io/nki-vhq/</loc>
     <lastmod>2026-12-15</lastmod>
@@ -17,5 +17,95 @@
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/en/kch-index/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/indice-kch/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/kch-index/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/fr/indice-kch/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/indice-kch/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/kch-index/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/ar/kch-index/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/indice-kch/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/kch-index/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/en/neo-khaldunian-philosophy/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/neo-khaldunian-philosophy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/philosophie-neo-khaldounienne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/neo-khaldunian-philosophy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/neo-khaldunian-philosophy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/fr/philosophie-neo-khaldounienne/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/neo-khaldunian-philosophy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/philosophie-neo-khaldounienne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/neo-khaldunian-philosophy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/neo-khaldunian-philosophy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/ar/neo-khaldunian-philosophy/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/neo-khaldunian-philosophy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/philosophie-neo-khaldounienne/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/neo-khaldunian-philosophy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/neo-khaldunian-philosophy/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/en/asabiyyah/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/asabiyyah/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/asabiyya/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/asabiyyah/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/asabiyyah/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/fr/asabiyya/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/asabiyyah/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/asabiyya/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/asabiyyah/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/asabiyyah/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jelelezzine.github.io/nki-vhq/ar/asabiyyah/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/asabiyyah/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/asabiyya/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/asabiyyah/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/asabiyyah/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

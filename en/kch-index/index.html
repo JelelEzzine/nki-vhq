@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KCH Index: Khaldunian Civilization Health Index | NKI</title>
+<meta name="description" content="The Khaldunian Civilization Health (KCH) Index measures how well a society holds together, withstands shocks and lives well, without GDP. Scores in Khalduns.">
+<meta name="author" content="Jelel Ezzine">
+<link rel="canonical" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/">
+<link rel="alternate" hreflang="en" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/">
+<link rel="alternate" hreflang="fr" href="https://jelelezzine.github.io/nki-vhq/fr/indice-kch/">
+<link rel="alternate" hreflang="ar" href="https://jelelezzine.github.io/nki-vhq/ar/kch-index/">
+<link rel="alternate" hreflang="x-default" href="https://jelelezzine.github.io/nki-vhq/en/kch-index/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Neo-Khaldunian Institute">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="KCH Index: Khaldunian Civilization Health Index">
+<meta property="og:description" content="The Khaldunian Civilization Health (KCH) Index measures how well a society holds together, withstands shocks and lives well, without GDP. Scores in Khalduns.">
+<meta property="og:url" content="https://jelelezzine.github.io/nki-vhq/en/kch-index/">
+<meta property="og:image" content="https://jelelezzine.github.io/nki-vhq/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--ground:#050C24;--panel:#0C1E4A;--line:#1E3468;--ink:#EEE8D7;--soft:#AEB6D0;--mute:#8E98B8;--gold:#E6B84E;--goldb:#F7DC93}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:17px/1.7 "Spectral",Georgia,serif;overflow-x:clip}
+[dir=rtl] body,body[dir=rtl]{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:19px;line-height:1.9}
+a{color:var(--goldb);text-decoration:underline;text-decoration-color:rgba(230,184,78,.4);text-underline-offset:3px}
+a:hover{color:var(--gold)}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:12px;top:12px;background:var(--gold);color:#0a1224;padding:6px 10px}
+header{border-bottom:1px solid var(--line);background:#071233}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;min-height:64px}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:.04em;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+[dir=rtl] .brand{font-family:"Amiri",serif;letter-spacing:0}
+.langs{display:flex;gap:6px}.langs a,.langs span{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--soft)}
+.langs span{background:var(--gold);color:#0a1224;border-color:var(--gold)}
+nav.crumb{font-size:.85rem;color:var(--mute);padding:18px 0 0}nav.crumb a{color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,5vw,64px);padding:28px 0 64px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+[dir=rtl] h1,[dir=rtl] h2{font-family:"Amiri",serif;font-weight:700;line-height:1.4}
+h1{font-size:clamp(2.3rem,5.5vw,3.4rem);color:var(--ink)}
+.sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:var(--goldb);margin:.6rem 0 1.6rem;line-height:1.35}
+[dir=rtl] .sub{font-family:"Amiri",serif;font-style:normal}
+h2{font-size:clamp(1.5rem,3vw,1.95rem);margin:2.2rem 0 .7rem;color:var(--goldb)}
+p{margin:0 0 1rem;max-width:68ch}ul{max-width:68ch;padding-inline-start:1.2em}li{margin:0 0 .6rem}
+.lede{font-size:1.12em;color:var(--ink);border-inline-start:2px solid var(--gold);padding-inline-start:18px}
+.verdict{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.3;color:var(--goldb);margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+[dir=rtl] .verdict{font-family:"Amiri",serif;line-height:1.7}
+aside .box{background:var(--panel);border:1px solid var(--line);padding:18px 20px;margin-bottom:20px}
+aside h2{font-size:1.15rem;margin:0 0 10px}
+dl{margin:0;font-size:.92rem}dt{color:var(--mute);font-size:.8rem;margin-top:10px}dd{margin:0}
+aside ul{padding-inline-start:1.1em;font-size:.92rem;margin:0}
+.cta{display:inline-block;background:var(--gold);color:#0a1224;text-decoration:none;padding:10px 16px;font-size:.9rem;margin-top:6px}
+.cta:hover{background:var(--goldb);color:#0a1224}
+.further li{font-size:.95rem}
+.cite{font-size:.85rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.85rem;color:var(--mute)}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://jelelezzine.github.io/nki-vhq/en/kch-index/#article",
+   "url": "https://jelelezzine.github.io/nki-vhq/en/kch-index/",
+   "mainEntityOfPage": "https://jelelezzine.github.io/nki-vhq/en/kch-index/",
+   "headline": "The KCH Index",
+   "alternativeHeadline": "Khaldunian Civilization Health Index: a post-GDP measure of how well a society holds together, withstands shocks and lives well.",
+   "description": "The Khaldunian Civilization Health (KCH) Index measures how well a society holds together, withstands shocks and lives well, without GDP. Scores in Khalduns.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://jelelezzine.github.io/nki-vhq/#website"
+   },
+   "author": {
+    "@id": "https://jelelezzine.github.io/nki-vhq/#founder"
+   },
+   "publisher": {
+    "@id": "https://jelelezzine.github.io/nki-vhq/#organization"
+   },
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "image": "https://jelelezzine.github.io/nki-vhq/og-image.jpg",
+   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "about": [
+    {
+     "@id": "https://jelelezzine.github.io/nki-vhq/en/kch-index/#term"
+    },
+    {
+     "@id": "https://jelelezzine.github.io/nki-vhq/kch/#dataset"
+    }
+   ],
+   "isAccessibleForFree": true,
+   "workTranslation": [
+    {
+     "@id": "https://jelelezzine.github.io/nki-vhq/fr/indice-kch/#article"
+    },
+    {
+     "@id": "https://jelelezzine.github.io/nki-vhq/ar/kch-index/#article"
+    }
+   ],
+   "citation": "https://doi.org/10.13140/RG.2.2.14233.66407",
+   "breadcrumb": {
+    "@id": "https://jelelezzine.github.io/nki-vhq/en/kch-index/#breadcrumb"
+   }
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "https://jelelezzine.github.io/nki-vhq/en/kch-index/#term",
+   "name": "Khaldunian Civilization Health (KCH) Index",
+   "alternateName": [
+    "KCH Index",
+    "Khaldunian Civilization Health Index",
+    "KCH"
+   ],
+   "description": "The Khaldunian Civilization Health (KCH) Index measures how well a society holds together, withstands shocks and lives well, without GDP. Scores in Khalduns.",
+   "url": "https://jelelezzine.github.io/nki-vhq/en/kch-index/",
+   "inLanguage": "en",
+   "inDefinedTermSet": {
+    "@type": "DefinedTermSet",
+    "@id": "https://jelelezzine.github.io/nki-vhq/#glossary",
+    "name": "Neo-Khaldunian glossary"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://jelelezzine.github.io/nki-vhq/en/kch-index/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Neo-Khaldunian Institute",
+     "item": "https://jelelezzine.github.io/nki-vhq/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "The KCH Index",
+     "item": "https://jelelezzine.github.io/nki-vhq/en/kch-index/"
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://jelelezzine.github.io/nki-vhq/#organization",
+   "name": "Neo-Khaldunian Institute",
+   "url": "https://jelelezzine.github.io/nki-vhq/"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://jelelezzine.github.io/nki-vhq/#founder",
+   "name": "Jelel Ezzine",
+   "alternateName": "جلال الزين",
+   "url": "https://orcid.org/0000-0002-0273-0811"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="https://jelelezzine.github.io/nki-vhq/">Neo-Khaldunian Institute</a><nav class="langs" aria-label="Language"><span aria-current="true" lang="en">English</span><a href="../../fr/indice-kch/" hreflang="fr" lang="fr">Français</a><a href="../../ar/kch-index/" hreflang="ar" lang="ar">العربية</a></nav></div></header>
+<div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="https://jelelezzine.github.io/nki-vhq/">Neo-Khaldunian Institute</a> › Core terms › The KCH Index</nav>
+<div class="grid">
+<main id="main"><article>
+<h1>The KCH Index</h1>
+<p class="sub">Khaldunian Civilization Health Index: a post-GDP measure of how well a society holds together, withstands shocks and lives well.</p>
+
+<p class="lede">Gross Domestic Product (GDP) measures throughput, not health. A society can grow richer while its cohesion, its institutions and the lives of its people deteriorate, and the national accounts will not register it. The Khaldunian Civilization Health (KCH) Index was built at the Neo-Khaldunian Institute (NKI) to see what they miss.</p>
+
+<h2>What it measures</h2>
+<p>Three pillars, taken from Ibn Khaldūn's own vocabulary:</p>
+<ul class="three">
+<li><b>Cohesion (<a href="../../en/asabiyyah/">ʿaṣabiyyah</a>).</b> Do people hold together? Safety, work, fairness, and a political order that holds.</li>
+<li><b>Resilience (ʿadl, manāʿa).</b> Can the society withstand shocks? The health of its environment, its self-reliance in food and energy, the integrity of its institutions.</li>
+<li><b>Felicity (ʿumrān, saʿāda).</b> Is life good? Years lived in health, satisfaction with life, and what people learn.</li>
+</ul>
+
+<h2>How it is built</h2>
+<p>The index is built on fifteen indicators, five per pillar. Each indicator is scored from 1 to 100 between goalposts frozen on the world distribution of 2005–2024. A pillar is the arithmetic mean of its indicators; the composite is the geometric mean of the three pillars, with equal weights, so that strength on one pillar cannot buy off weakness on another. GDP, counts of science, technology and innovation, industrial output, exports and financial metrics are left out by principle: an index that counts wealth cannot ask whether wealth makes a society healthy.</p>
+<p>The <b>Khaldun Residual</b> reads each society against its income: above zero, it is healthier than its income predicts; below zero, less.</p>
+
+<h2>What it shows so far</h2>
+<ul>
+<li>Humanity stood at <b>49.9 Khalduns</b> in 2024, just below the midpoint (population-weighted, all 215 economies; 50.2 for the fully measured economies alone).</li>
+<li>The world average has risen slowly, almost entirely through China and India, while the share of humanity living in declining societies has nearly doubled since 2019. One person in eight lives in a society that is losing ground.</li>
+<li>The trend projection of BRICS and G7 averages intersects at 51.2 Khalduns in 2037 (95% confidence interval 2035–2040). It is a directional reading, not a point forecast.</li>
+<li>Tested on 139 economies in the reference specification, the KCH is less bound to income than the Social Progress Index (SPI), the Human Development Index (HDI) and the Fragile States Index.</li>
+</ul>
+
+<h2>What it cannot yet see</h2>
+<p>The global edition is a preview. Economies whose statistics broke down under war or collapse enter with imputed values; where survey coverage is thin, as for social trust and spirituality, not every economy yet reports all fifteen indicators; and the bounds of the KCH World Observatory are not yet frozen. The index was designed within Neo-Khaldunian Philosophy and should be judged by readers outside it.</p>
+
+<p class="verdict">GDP tells a society how much it produced. The KCH asks whether it is still holding together.</p>
+
+<p class="cite"><b>Cite this page.</b> Ezzine, J. (2026). The KCH Index. Neo-Khaldunian Institute (NKI), Tunis. https://jelelezzine.github.io/nki-vhq/en/kch-index/</p>
+</article></main>
+<aside>
+<div class="box"><h2>At a glance</h2><dl><dt>Indicators</dt><dd>15, five per pillar (5-5-5)</dd><dt>Unit</dt><dd>the Khaldun, on a 1–100 scale</dd><dt>Pillars</dt><dd>Cohesion · Resilience · Felicity</dd><dt>Aggregation</dt><dd>geometric mean, equal weights</dd><dt>Coverage</dt><dd>215 economies, 2009–2024 (global edition v1)</dd><dt>Excluded</dt><dd>GDP, by principle</dd><dt>License</dt><dd>CC BY-NC-SA 4.0</dd></dl><p style="margin:14px 0 0"><a class="cta" href="https://jelelezzine.github.io/nki-vhq/kch/">Open the KCH dashboard</a></p></div>
+<div class="box further"><h2>Read further</h2><ul><li><a href="https://jelelezzine.github.io/nki-vhq/kch/">World KCH 2025: the interactive dashboard</a></li><li><a href="https://jelelezzine.github.io/nki-vhq/observatory/">KCH World Observatory: country profiles, maps and comparisons</a></li><li><a href="https://doi.org/10.13140/RG.2.2.14233.66407">NKI WP-2026-04. The KCH Index: Theory, Specification and Validation of a Post-GDP Measure of Civilizational Health</a></li><li><a href="https://doi.org/10.13140/RG.2.2.12542.83524">NKI WP-2026-03. Civilizational Health and Social Progress: the KCH Index and the Social Progress Index Compared</a></li></ul></div>
+<div class="box"><h2>Other core terms</h2><ul><li><a href="../../en/neo-khaldunian-philosophy/">Neo-Khaldunian Philosophy</a></li><li><a href="../../en/asabiyyah/">ʿAṣabiyyah</a></li></ul></div>
+</aside>
+</div></div>
+<footer><div class="wrap">Neo-Khaldunian Institute (NKI) · Tunis, the city of Ibn Khaldūn · Text under CC BY-NC-SA 4.0 · <a href="https://orcid.org/0000-0002-0273-0811">ORCID</a></div></footer>
+</body>
+</html>
