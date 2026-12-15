@@ -334,7 +334,7 @@ html:root:not(#ps) header.hero .stat{border-color:var(--ps-accent)}
  <p><b>Published estimate:</b> the BRICS and G7 averages meet at 51.2 Khalduns in <b>2037</b> (95% confidence interval 2035–2040), from the fit over 2005–2024 in the Cadmus paper (Fig. 3). The lines below are exploratory re-fits on the last ten years of each data release.</p></div>
  <div class="heads" id="vHead"></div>
  <div class="controls">
-  <div class="ctl">Data<div class="seg" id="vBasis"><button type="button" data-b="frozen" aria-pressed="true">Frozen KCH 2.1, the reports (13 countries, 2005–2024)</button><button type="button" data-b="page" aria-pressed="false">This page's core (139 economies, 2011–2024)</button></div></div>
+  <div class="ctl">Data<div class="seg" id="vBasis"><button type="button" data-b="frozen" aria-pressed="false">Frozen KCH 2.1, the reports (13 countries, 2005–2024)</button><button type="button" data-b="page" aria-pressed="true">This page's core (139 economies, 2011–2024)</button></div></div>
   <label class="ctl" for="vP">Measure<select id="vP"><option value="K">KCH</option><option value="C">Cohesion</option><option value="R">Resilience</option><option value="F">Felicity</option></select></label>
  </div>
  <div class="two eq">
@@ -490,7 +490,7 @@ d3.select("#nC").text(ISOS.length);
 function drawStats(){
  const I2=ISOS.filter(i=>last(C[i].g)),rG=new Map(I2.slice().sort((a,b)=>last(C[b].g)-last(C[a].g)).map((i,k)=>[i,k+1])),rK=new Map(I2.slice().sort((a,b)=>last(C[b].K)-last(C[a].K)).map((i,k)=>[i,k+1]));
  const ov=I2.filter(i=>rG.get(i)<=10&&rK.get(i)<=10).length,n20=I2.filter(i=>Math.abs(rG.get(i)-rK.get(i))>20).length;
- const cu=convAll("frozen").K.cu;
+ const cu=convAll("page").K.cu;
  d3.select("#stats").html([
  [ISOS.length,`economies, each scored every year 2011–2024 on its own fixed set of ${d3.min(ISOS,i=>Object.values(C[i].ss).filter(x=>x.core).length)} to ${d3.max(ISOS,i=>Object.values(C[i].ss).filter(x=>x.core).length)} core sensors`],
  [`${ov} of 10`,"of the ten richest economies (income per person) are also in the KCH top ten"],
@@ -532,7 +532,7 @@ function drawA(){
  d3.select("#aLeg").html(incLegend()+(Hh!=="none"?`<span>Highlighted: ${GR[Hh].name}</span>`:""));
  const up=ISOS.filter(i=>last(C[i].K)-C[i].K[0]>2).length, dn=ISOS.filter(i=>last(C[i].K)-C[i].K[0]<-2).length;
  const byInc=INC.map(g=>{const s=ISOS.filter(i=>C[i].inc===g);return `${INAME[g]}: ${s.filter(i=>last(C[i].K)-C[i].K[0]>2).length} rose, ${s.filter(i=>last(C[i].K)-C[i].K[0]<-2).length} fell of ${s.length}`}).join("; ");
- d3.select("#aCap").html(`<b>${up}</b> economies rose by more than 2 Khalduns, <b>${ISOS.length-up-dn}</b> changed by less, <b>${dn}</b> fell. ${byInc}. Rankings are stable over 13 years (correlation ${d3.format(".2f")(pearson(ISOS.map(i=>C[i].K[0]),ISOS.map(i=>last(C[i].K))))}). Click a mark to open its profile.`);
+ d3.select("#aCap").html(`<b>${up}</b> economies rose by more than 2 Khalduns, <b>${ISOS.length-up-dn}</b> changed by less, <b>${dn}</b> fell. ${byInc}. Scores of 2011 and 2024 correlate at ${d3.format(".2f")(pearson(ISOS.map(i=>C[i].K[0]),ISOS.map(i=>last(C[i].K))))}. Click a mark to open its profile.`);
 }
 function pearson(a,b){const ma=d3.mean(a),mb=d3.mean(b);return d3.sum(a,(v,k)=>(v-ma)*(b[k]-mb))/Math.sqrt(d3.sum(a,v=>(v-ma)**2)*d3.sum(b,v=>(v-mb)**2))}
 ["#aH","#aC"].forEach(s=>d3.select(s).on("change",drawA));
@@ -842,7 +842,7 @@ function pairInfo(yrs,S,Nn){const k0=yrs.indexOf(FIT0),xs=yrs.slice(k0),gap=yrs.
  let ahead=null;if(endv(gap)<=0){let k=gap.length-1;while(k>0&&gap[k-1]<=0)k--;ahead=yrs[k]}
  return {...f,gap0:gap[0],gap1:endv(gap),ahead,fs,fn}}
 function convAll(basis){const o={};["K","C","R","F"].forEach(v=>{const s=convSeries(basis,v);o[v]={s,bg:pairInfo(s.yrs,s.BR,s.G7),cu:pairInfo(s.yrs,s.CN,s.US)}});return o}
-let vBasis="frozen";
+let vBasis="page";
 const meetTxt=(p,south)=>p.ahead?`${south} ahead since ${p.ahead}`:p.meet&&p.meet<2300?`≈ ${Math.round(p.meet)}`:"not closing";
 function convChart(el,yrs,S,Nn,p,labS,labN){
  const W=520,H=320,m={t:16,r:18,b:28,l:40};el.selectAll("*").remove();
