@@ -232,7 +232,7 @@ html.embed .ps-head,html.embed .ps-foot,html.embed .ps-skip{display:none!importa
       <div class="legend"><span><i style="border-color:var(--world)"></i>World KCH, all of humanity</span><span><i style="border-color:var(--accent);opacity:.8"></i>World without China and India</span></div>
       <svg id="worldChart" viewBox="0 0 640 300" role="img" aria-label="World KCH 2009 to 2024"></svg>
       <div class="cap">Population-weighted mean of national KCH scores for <span id="covTxt"></span>. Scale 1–100 between frozen world goalposts.</div>
-      <div class="cap"><b>Which KCH is this?</b> World KCH 2025: all 215 economies, 2009–2024, with gaps filled by imputation. The <a href="../observatory/" target="_top">KCH World Observatory</a>: 139 economies measured in full, 2011–2024, on draft global bounds. Frozen KCH 2.1: 13 countries, 2005–2024, the release behind the published reports.</div>
+      <div class="cap"><b>Which KCH is this?</b> World KCH 2025: all 215 economies, 2009–2024, with gaps filled by imputation. The <a href="../observatory/" target="_top">KCH World Observatory</a>: 139 economies measured in full, 2011–2024, on the frozen KCH scale 2026. Frozen KCH 2.1: 13 countries, 2005–2024, the release behind the published reports.</div>
     </div>
   </div>
 
@@ -260,7 +260,7 @@ html.embed .ps-head,html.embed .ps-foot,html.embed .ps-skip{display:none!importa
 
   <section>
     <div class="eyebrow">What the average hides</div>
-    <h2>One person in eight lives in a society that is losing ground</h2>
+    <h2>About 13% of humanity lives in a society that is losing ground</h2>
     <div class="two">
       <div class="prose" id="tailProse"></div>
       <div class="panel">
@@ -618,7 +618,7 @@ function homeland(){
 function method(){
   const V=W.val, items=[
    `<b>What the number is.</b> The World KCH is the population-weighted average of national KCH scores, the convention the Social Progress Index uses for its world score. It reads the condition of the civilization the average person lives in. The simple average of societies, counting every country once, was ${f1(W.simple[2009])} in 2009 and ${f1(W.simple[2024])} in 2024.`,
-   `<b>National scores.</b> The KCH architecture has fifteen sensors, five per pillar; this edition scores each economy on its common core of twelve, in three pillars, scored 1–100 between goalposts frozen on the world distribution 2005–2024 (KCH scale 2026, amendment A1). Pillars are arithmetic means of their sensors; the composite is the geometric mean of the three pillars, with equal weights. The series starts in 2009, the first year the Environmental Performance Index is available.`,
+   `<b>National scores.</b> The KCH architecture has fourteen sensors; this edition scores each economy on its common core of twelve, in three pillars, scored 1–100 between goalposts frozen on the world distribution 2005–2024 (KCH scale 2026, amendment A1). Pillars are arithmetic means of their sensors; the composite is the geometric mean of the three pillars, with equal weights. The series starts in 2009, the first year the Environmental Performance Index is available.`,
    `<b>All of humanity.</b> ${W.n_adm} economies meet the admission rule of the global edition and are scored on its common core; their scores differ from the Observatory's, which uses each economy's own fixed sensor set, by up to 4 points. The other ${W.n_ext}, ${Math.round((1-W.adm_share)*100)}% of world population, include the societies in war or collapse whose statistics broke down. Leaving them out would remove precisely the cases the KCH exists to detect. Their missing sensor values are filled by multiple imputation (chained equations, 20 draws) from the sensors that still report, region and year; no income variable is used. Measured economies alone would give ${f1(W.admitted[2024])} in 2024 instead of ${f1(W.series[2024])}.`,
    `<b>How good is the imputation.</b> Tested by hiding the sensors of ${V.n} measured economies in the patterns of the excluded ones: average level error ${sg(V.bias)} points (typical absolute error ${f1(V.mae)} per country), trend error ${sg(V.tbias)} points per decade. Individual imputed trajectories are uncertain; their effect on the world number is small.`,
    `<b>Collapse blindness.</b> Only ${Math.round(W.fresh*100)}% of the 2024 sensor values, weighted by population, were measured in 2024; the rest are the latest available values carried forward. Statistics fail exactly where societies break. Sudan's war since 2023 barely registers: its homicide figure dates from 2008 and its health data stop in 2021. Acute collapses since 2022 are therefore understated, in the national scores and in the world number.`,
