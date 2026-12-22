@@ -105,3 +105,7 @@ html[data-theme="light"] .ps-head .ps-theme .ps-moon{display:none}
 .waas-rec .wr-by{font-size:14px;color:var(--ps-muted);margin:0 0 14px}
 .waas-rec p{font-size:15px;line-height:1.6;color:var(--ps-ink2);margin:6px 0}
 .waas-rec a{color:var(--ps-link)}
+
+/* Right-to-left pages: park the skip link on the start side so it adds no scroll width */
+[dir="rtl"] .ps-skip:not(:focus){left:auto;right:-9999px}
+[dir="rtl"] .ps-skip:focus{left:auto;right:16px}
